@@ -32,6 +32,8 @@ SETTINGS_PATH = os.path.join(APP_DIR, 'settings.json')
 class SettingsApi:
     def __init__(self, path):
         self.path = path
+        self.win = None
+        self._fs = False
 
     def get_settings(self):
         try:
@@ -45,6 +47,18 @@ class SettingsApi:
             with open(self.path, 'w', encoding='utf-8') as f:
                 f.write(data)
             return True
+        except Exception:
+            return False
+
+    def set_fullscreen(self, on):
+        try:
+            on = bool(on)
+            if not self.win:
+                return False
+            if on != self._fs:
+                self.win.toggle_fullscreen()
+                self._fs = on
+            return self._fs
         except Exception:
             return False
 
@@ -110,15 +124,26 @@ def announcer(stop, log_path):
                         continue
                     p, a = rec.get('player', 0), rec.get('ai', 0)
                     lang = rec.get('lang') or 'ar'
+                    mode = rec.get('mode') or '1p'
                     if lang == 'en':
                         voice = 'en-US-GuyNeural'
-                        if rec['winner'] == 'player':
+                        if mode == '2p':
+                            if rec['winner'] == 'player':
+                                msg = f"Local match: Player 1 wins {p} to {a}."
+                            else:
+                                msg = f"Local match: Player 2 wins {a} to {p}."
+                        elif rec['winner'] == 'player':
                             msg = f"Game over. You won {p} to {a}. Well done!"
                         else:
                             msg = f"Game over. The computer won {a} to {p}. Try again."
                     else:
                         voice = 'ar-SA-ZariyahNeural'
-                        if rec['winner'] == 'player':
+                        if mode == '2p':
+                            if rec['winner'] == 'player':
+                                msg = f'مباراة محلية: اللاعب 1 يفوز {p} على {a}.'
+                            else:
+                                msg = f'مباراة محلية: اللاعب 2 يفوز {a} على {p}.'
+                        elif rec['winner'] == 'player':
                             msg = f'انتهت اللعبة. أنت كسبت {p} على {a}. مبروك!'
                         else:
                             msg = f'انتهت اللعبة. الكمبيوتر كسب {a} على {p}. حاول مرة أخرى.'
@@ -251,6 +276,7 @@ def main():
     width = min(1040, max(760, sw - 80))
     height = min(820, max(560, sh - 140))
 
+    api = SettingsApi(SETTINGS_PATH)
     win = webview.create_window(
         'بينغ بونغ',
         url='http://127.0.0.1:8765/?app=1',
@@ -258,8 +284,9 @@ def main():
         height=height,
         resizable=False,
         confirm_close=True,
-        js_api=SettingsApi(SETTINGS_PATH),
+        js_api=api,
     )
+    api.win = win
     webview.start()
     stop.set()
     server.shutdown()

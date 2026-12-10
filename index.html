@@ -164,6 +164,7 @@
     </div>
     <div class="tools">
       <button id="langBtn" title="اللغة / Language" aria-label="اللغة / Language">🌐 English</button>
+      <button id="fsBtn" title="ملء الشاشة" aria-label="ملء الشاشة">⛶ امتداد</button>
       <button id="menuBtn" data-i18n-attr="menu" title="القائمة" aria-label="القائمة">☰</button>
       <button id="settingsBtn" data-i18n-attr="settings" title="الإعدادات" aria-label="الإعدادات">⚙</button>
       <button id="soundBtn" data-i18n-attr="sound" title="الصوت" aria-label="الصوت">🔊</button>
@@ -195,6 +196,14 @@
         <h1 data-i18n="settingsTitle">تخصيص اللعبة</h1>
 
         <div class="field">
+          <span class="flabel" data-i18n="modeLabel">الوضع</span>
+          <div class="seg" id="modeSeg">
+            <button type="button" data-value="1p" data-i18n="mode1p">لاعب واحد</button>
+            <button type="button" data-value="2p" data-i18n="mode2p">لاعبان محليًا</button>
+          </div>
+        </div>
+
+        <div class="field" id="diffField">
           <span class="flabel" data-i18n="difficultyLabel">الصعوبة</span>
           <div class="seg" id="diffSeg">
             <button type="button" data-value="easy">سهل</button>
@@ -213,6 +222,14 @@
             <button type="button" data-value="10">10</button>
           </div>
           <p class="fnote" data-i18n="pointsNote">أقصر مباراة عند 3، وأطولها عند 10 نقطة.</p>
+        </div>
+
+        <div class="field">
+          <span class="flabel" data-i18n="screenLabel">الشاشة</span>
+          <div class="seg" id="fsSeg">
+            <button type="button" data-value="0" data-i18n="windowed">وضع النافذة</button>
+            <button type="button" data-value="1" data-i18n="fullscreen">ملء الشاشة</button>
+          </div>
         </div>
 
         <label class="check" for="soundChk">
@@ -280,6 +297,11 @@
   const targetSeg = document.getElementById('targetSeg');
   const diffNote = document.getElementById('diffNote');
   const soundChk = document.getElementById('soundChk');
+  const modeSeg = document.getElementById('modeSeg');
+  const fsSeg = document.getElementById('fsSeg');
+  const diffField = document.getElementById('diffField');
+  const fsBtn = document.getElementById('fsBtn');
+  const menuStats = document.getElementById('menuStats');
 
   const params = new URLSearchParams(location.search);
   const DEBUG = params.has('debug');
@@ -303,6 +325,26 @@
       canvasAria: 'لعب بينغ بونغ',
       diffPrefix: 'الصعوبة: ',
       targetPrefix: 'أول إلى ',
+      modeLabel: 'الوضع',
+      mode1p: 'لاعب واحد',
+      mode2p: 'لاعبان محليًا',
+      p1: 'اللاعب 1',
+      p2: 'اللاعب 2',
+      overWin2p: 'اللاعب 1 فاز! 🏆',
+      overLose2p: 'اللاعب 2 فاز',
+      overWin2pText: 'اللاعب 1 سّبق اللاعب 2 بنتيجة {p} : {a}.',
+      overLose2pText: 'اللاعب 2 كسب بنتيجة {a} : {p}.',
+      overTips2p: 'وضع اللاعبين المحلي • الهدف: {n} نقطة',
+      menuDesc2p: 'لعبة محلية مع لاعب ثانٍ على نفس الجهاز. اجمع النقاط قبله، واختر عدد النقاط من الإعدادات.',
+      menuTips2Local: 'P1: W/S • P2: ↑/↓ أو اضغط بملفين • P إيقاف • M صوت',
+      menuMode: 'الوضع: {m} • الهدف: {n}',
+      footer2p: 'P1 يستخدم <b>W/S</b> و P2 يستخدم <b>↑/↓</b> (أو اضغط بملفين). اللعبة تنتهي عند النقاط المحددة.',
+      screenLabel: 'الشاشة',
+      windowed: 'وضع النافذة',
+      fullscreen: 'ملء الشاشة',
+      fsFull: '⛶ امتداد',
+      fsWindow: '⛶ نافذة',
+      exitFullscreen: 'الخروج من ملء الشاشة',
       play: 'ابدأ اللعبة',
       playAgain: 'العب مرة أخرى',
       menuTitle: 'بينغ بونغ',
@@ -347,6 +389,26 @@
       canvasAria: 'Play Pong',
       diffPrefix: 'Difficulty: ',
       targetPrefix: 'First to ',
+      modeLabel: 'Mode',
+      mode1p: '1 Player',
+      mode2p: '2 Players Local',
+      p1: 'Player 1',
+      p2: 'Player 2',
+      overWin2p: 'Player 1 wins! 🏆',
+      overLose2p: 'Player 2 wins',
+      overWin2pText: 'Player 1 beat Player 2 {p} : {a}.',
+      overLose2pText: 'Player 2 won {a} : {p}.',
+      overTips2p: 'Local 2-player • Target: {n} points',
+      menuDesc2p: 'Local match with a second player on the same device. Score points before them; choose the target in settings.',
+      menuTips2Local: 'P1: W/S • P2: ↑/↓ or two fingers • P pause • M sound',
+      menuMode: 'Mode: {m} • Target: {n}',
+      footer2p: 'P1 uses <b>W/S</b> and P2 uses <b>↑/↓</b> (or two fingers). The game ends at the target.',
+      screenLabel: 'Screen',
+      windowed: 'Windowed',
+      fullscreen: 'Fullscreen',
+      fsFull: '⛶ Full',
+      fsWindow: '⛶ Window',
+      exitFullscreen: 'Exit fullscreen',
       play: 'Start game',
       playAgain: 'Play again',
       menuTitle: 'Pong',
@@ -411,7 +473,8 @@
     langBtn.textContent = lang === 'ar' ? '🌐 English' : '🌐 العربية';
     langBtn.title = t('lang');
     langBtn.setAttribute('aria-label', t('lang'));
-    if (footer) footer.innerHTML = t('footer');
+    footer.innerHTML = settings.mode === '2p' ? t('footer2p') : t('footer');
+    updateFsUI();
     if (menuTips) menuTips.innerHTML = t('menuTips');
     const settingsOpen = panelSettings && !panelSettings.hidden;
     if (settingsOpen){
@@ -451,6 +514,8 @@
         if (!DIFFS[s.difficulty] || !TARGETS.includes(s.target)) return null;
         if (typeof s.sound !== 'boolean') return null;
         if (s.lang !== 'en') s.lang = 'ar';
+        if (s.mode !== '2p') s.mode = '1p';
+        if (typeof s.fullscreen !== 'boolean') s.fullscreen = false;
         return s;
       } catch (e) { return null; }
     },
@@ -466,9 +531,10 @@
     } catch (e) {}
   }
 
-  let settings = Object.assign({ difficulty: 'normal', target: 7, sound: true, lang: 'ar' }, store.get() || {});
+  let settings = Object.assign({ difficulty: 'normal', target: 7, sound: true, lang: 'ar', mode: '1p', fullscreen: false }, store.get() || {});
   let lang = settings.lang === 'en' ? 'en' : 'ar';
   let muted = !settings.sound;
+  let fsOn = false;
 
   const state = {
     mode: 'menu',              // menu | serve | play | paused | over
@@ -478,13 +544,16 @@
     serveDir: 1,
     serveTimer: 0,
     player: { x: 34, y: H / 2, w: 14, h: 92, speed: 650, color: '#4dd0e1' },
-    ai:     { x: W - 34 - 14, y: H / 2, w: 14, h: 84, color: '#ff8a65' },
+    ai:     { x: W - 34 - 14, y: H / 2, w: 14, h: 84, speed: 650, color: '#ff8a65' },
     ball:   { x: W / 2, y: H / 2, r: 9, vx: 0, vy: 0, speed: 400 },
     trail: [],
     particles: [],
     keys: new Set(),
     usingPointer: false,
     pointerY: H / 2,
+    usingPointer2: false,
+    pointerY2: H / 2,
+    pointers: new Map(),
     aiTimer: 2,
     aiOffset: 0,
     aiOffsetTime: 0
@@ -608,6 +677,7 @@
     targetBadge.textContent = t('targetPrefix') + settings.target;
   }
   function diff(){ return DIFFS[settings.difficulty]; }
+  function ballRange(){ return settings.mode === '2p' ? [380, 440] : diff().ball; }
 
   /* ---------------- game flow ---------------- */
   function resetMatch(){
@@ -615,11 +685,15 @@
     state.winner = null;
     state.player.y = H / 2;
     state.ai.y = H / 2;
+    state.pointerY2 = H / 2;
+    state.usingPointer2 = false;
+    state.pointers.clear();
+    state.keys.clear();
     state.ball.x = W / 2;
     state.ball.y = H / 2;
     state.ball.vx = 0;
     state.ball.vy = 0;
-    state.ball.speed = rand(diff().ball[0], diff().ball[1]);
+    state.ball.speed = rand(ballRange()[0], ballRange()[1]);
     state.trail = [];
     state.particles = [];
     state.serveDir = Math.random() < 0.5 ? -1 : 1;
@@ -638,10 +712,9 @@
 
   function launchBall(){
     const b = state.ball;
-    const d = diff();
     b.x = W / 2;
     b.y = H / 2 + rand(-30, 30);
-    b.speed = rand(d.ball[0], d.ball[1]);
+    b.speed = rand(ballRange()[0], ballRange()[1]);
     const ang = rand(-0.34, 0.34);
     b.vx = Math.cos(ang) * b.speed * state.serveDir;
     b.vy = Math.sin(ang) * b.speed;
@@ -685,21 +758,24 @@
   function renderOver(){
     const p = state.score.player, a = state.score.ai;
     const win = state.winner === 'player';
+    const two = settings.mode === '2p';
     ovBadge.textContent = win ? 'MATCH WIN' : 'GAME OVER';
     ovBadge.style.color = win ? '#a7f3d0' : '#fecaca';
     ovBadge.style.background = win ? 'rgba(74,222,128,.12)' : 'rgba(248,113,113,.12)';
     ovBadge.style.borderColor = win ? 'rgba(74,222,128,.35)' : 'rgba(248,113,113,.35)';
-    ovTitle.textContent = win ? t('overWin') : t('overLose');
-    ovText.textContent = win
-      ? fmt(t('overWinText'), { p: p, a: a, d: diffLabel(settings.difficulty) })
-      : fmt(t('overLoseText'), { p: p, a: a, d: diffLabel(settings.difficulty) });
+    ovTitle.textContent = two ? (win ? t('overWin2p') : t('overLose2p')) : (win ? t('overWin') : t('overLose'));
+    ovText.textContent = two
+      ? fmt(win ? t('overWin2pText') : t('overLose2pText'), { p: p, a: a })
+      : fmt(win ? t('overWinText') : t('overLoseText'), { p: p, a: a, d: diffLabel(settings.difficulty) });
     ovStats.innerHTML =
-      '<div class="side"><span class="num">' + p + '</span><span class="lbl">' + t('you') + '</span></div>' +
+      '<div class="side"><span class="num">' + p + '</span><span class="lbl">' + (two ? t('p1') : t('you')) + '</span></div>' +
       '<div class="dash">:</div>' +
-      '<div class="side"><span class="num">' + a + '</span><span class="lbl">' + t('computer') + '</span></div>';
+      '<div class="side"><span class="num">' + a + '</span><span class="lbl">' + (two ? t('p2') : t('computer')) + '</span></div>';
     ovBtn.textContent = t('playAgain');
     ovBtn2.textContent = t('menu');
-    ovTips.textContent = fmt(t('overTips'), { d: diffLabel(settings.difficulty), n: settings.target });
+    ovTips.textContent = two
+      ? fmt(t('overTips2p'), { n: settings.target })
+      : fmt(t('overTips'), { d: diffLabel(settings.difficulty), n: settings.target });
     showPanel('game');
   }
 
@@ -710,10 +786,11 @@
     ovBadge.style.borderColor = 'rgba(253,230,138,.35)';
     ovTitle.textContent = t('pausedTitle');
     ovText.textContent = t('pausedText');
+    const two = settings.mode === '2p';
     ovStats.innerHTML =
-      '<div class="side"><span class="num">' + state.score.player + '</span><span class="lbl">' + t('you') + '</span></div>' +
+      '<div class="side"><span class="num">' + state.score.player + '</span><span class="lbl">' + (two ? t('p1') : t('you')) + '</span></div>' +
       '<div class="dash">:</div>' +
-      '<div class="side"><span class="num">' + state.score.ai + '</span><span class="lbl">' + t('computer') + '</span></div>';
+      '<div class="side"><span class="num">' + state.score.ai + '</span><span class="lbl">' + (two ? t('p2') : t('computer')) + '</span></div>';
     ovBtn.textContent = t('resume');
     ovBtn2.textContent = t('settings');
     ovTips.textContent = t('pausedTips');
@@ -730,11 +807,12 @@
     ovBadge.style.background = 'rgba(77,208,225,.12)';
     ovBadge.style.borderColor = 'rgba(77,208,225,.35)';
     ovTitle.textContent = t('menuTitle');
-    ovText.textContent = t('menuDesc');
+    ovText.textContent = settings.mode === '2p' ? t('menuDesc2p') : t('menuDesc');
     ovStats.innerHTML = '';
+    menuStats.textContent = fmt(t('menuMode'), { m: settings.mode === '2p' ? t('mode2p') : t('mode1p'), n: settings.target });
     ovBtn.textContent = t('play');
     ovBtn2.textContent = t('settings');
-    ovTips.textContent = t('menuTips2');
+    ovTips.textContent = settings.mode === '2p' ? t('menuTips2Local') : t('menuTips2');
     showPanel('menu');
   }
 
@@ -746,6 +824,7 @@
       winner: state.winner,
       difficulty: settings.difficulty,
       target: settings.target,
+      mode: settings.mode,
       lang: settings.lang,
       ts: Date.now()
     };
@@ -772,6 +851,9 @@
     diffSeg.querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.value === draft.difficulty));
     targetSeg.querySelectorAll('button').forEach(b => b.classList.toggle('active', Number(b.dataset.value) === draft.target));
     soundChk.checked = draft.sound;
+    modeSeg.querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.value === draft.mode));
+    fsSeg.querySelectorAll('button').forEach(b => b.classList.toggle('active', Number(b.dataset.value) === (draft.fullscreen ? 1 : 0)));
+    if (diffField) diffField.style.display = draft.mode === '2p' ? 'none' : '';
     diffSeg.querySelectorAll('button').forEach(b => { b.textContent = diffLabel(b.dataset.value); });
     diffNote.textContent = diffHint(draft.difficulty);
   }
@@ -796,12 +878,29 @@
     paintSeg();
   });
   soundChk.addEventListener('change', () => { draft.sound = soundChk.checked; });
+  modeSeg.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    draft.mode = b.dataset.value === '2p' ? '2p' : '1p';
+    state.keys.clear();
+    state.pointers.clear();
+    paintSeg();
+  });
+  fsSeg.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    draft.fullscreen = b.dataset.value === '1';
+    paintSeg();
+    setFullscreen(draft.fullscreen, true);
+  });
 
   function applySettings(){
     settings = Object.assign({}, draft);
     settings.difficulty = DIFFS[settings.difficulty] ? settings.difficulty : 'normal';
     settings.target = TARGETS.includes(settings.target) ? settings.target : 7;
     settings.sound = !!settings.sound;
+    settings.mode = settings.mode === '2p' ? '2p' : '1p';
+    settings.fullscreen = !!settings.fullscreen;
     store.set(settings);
     muted = !settings.sound;
     soundBtn.textContent = muted ? '🔇' : '🔊';
@@ -824,25 +923,80 @@
     showPaused();
   });
 
+  /* ---------------- fullscreen ---------------- */
+  function updateFsUI(){
+    fsBtn.textContent = fsOn ? t('fsWindow') : t('fsFull');
+    fsBtn.title = fsOn ? t('exitFullscreen') : t('fullscreen');
+    fsBtn.setAttribute('aria-label', fsOn ? t('exitFullscreen') : t('fullscreen'));
+  }
+  async function setFullscreen(on, save){
+    on = !!on;
+    const api = window.pywebview && pywebview.api;
+    if (api && api.set_fullscreen){
+      try { fsOn = !!await api.set_fullscreen(on); } catch (e){ fsOn = on; }
+    } else if (document.fullscreenEnabled){
+      try {
+        if (on && !document.fullscreenElement) await document.documentElement.requestFullscreen();
+        else if (!on && document.fullscreenElement) await document.exitFullscreen();
+        fsOn = !!document.fullscreenElement;
+      } catch (e){}
+    } else {
+      fsOn = on;
+    }
+    updateFsUI();
+    if (save !== false){ settings.fullscreen = fsOn; store.set(settings); }
+  }
+  fsBtn.addEventListener('click', () => { setFullscreen(!fsOn, true); fsBtn.blur(); });
+
   /* ---------------- input ---------------- */
   function pointerToField(e){
     const r = canvas.getBoundingClientRect();
     return (e.clientY - r.top) * (H / r.height);
   }
+  const pointers = new Map();
+  function pointerSide(e){
+    if (settings.mode !== '2p') return 'p1';
+    if (!pointers.has(e.pointerId)){
+      const sides = [...pointers.values()];
+      if (!sides.includes('p1')) pointers.set(e.pointerId, 'p1');
+      else if (!sides.includes('p2')) pointers.set(e.pointerId, 'p2');
+      else return null;
+    }
+    return pointers.get(e.pointerId);
+  }
+  function setPointerY(side, y){
+    if (side === 'p1'){ state.pointerY = y; state.usingPointer = true; }
+    else { state.pointerY2 = y; state.usingPointer2 = true; }
+  }
   canvas.addEventListener('pointermove', e => {
-    state.pointerY = pointerToField(e);
-    state.usingPointer = true;
+    const side = pointerSide(e);
+    if (!side) return;
+    setPointerY(side, pointerToField(e));
   });
   canvas.addEventListener('pointerdown', e => {
-    state.pointerY = pointerToField(e);
-    state.usingPointer = true;
-    if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
+    const side = pointerSide(e);
+    if (!side) return;
+    pointers.set(e.pointerId, side);
+    setPointerY(side, pointerToField(e));
+    try { if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId); } catch (err) {}
   });
+  function releasePointer(e){
+    pointers.delete(e.pointerId);
+    if (pointers.size === 0){
+      state.usingPointer = false;
+      state.usingPointer2 = false;
+    }
+  }
+  canvas.addEventListener('pointerup', releasePointer);
+  canvas.addEventListener('pointercancel', releasePointer);
 
-  const keyDir = { KeyW: 'up', ArrowUp: 'up', KeyS: 'down', ArrowDown: 'down' };
+  const keyDir1 = { KeyW: 'up', ArrowUp: 'up', KeyS: 'down', ArrowDown: 'down' };
+  const keyDir2 = { KeyW: 'up', KeyS: 'down', ArrowUp: 'p2up', ArrowDown: 'p2down' };
+  function currentKeyDir(){ return settings.mode === '2p' ? keyDir2 : keyDir1; }
   window.addEventListener('keydown', e => {
-    if (keyDir[e.code]){
-      state.keys.add(keyDir[e.code]);
+    const kd = currentKeyDir();
+    if (kd[e.code]){
+      state.keys.add(kd[e.code]);
       state.usingPointer = false;
       e.preventDefault();
       return;
@@ -869,7 +1023,7 @@
     }
   });
   window.addEventListener('keyup', e => {
-    const k = keyDir[e.code];
+    const k = currentKeyDir()[e.code];
     if (k) state.keys.delete(k);
   });
   window.addEventListener('blur', () => {
@@ -883,6 +1037,9 @@
     if (state.mode !== 'play' && state.mode !== 'serve') return;
     state.mode = 'paused';
     state.keys.clear();
+    state.pointers.clear();
+    state.usingPointer = false;
+    state.usingPointer2 = false;
     showPaused();
   }
   function resume(){
@@ -947,6 +1104,23 @@
       p.y += (state.pointerY - p.y) * Math.min(1, dt * 22);
     }
     p.y = clamp(p.y, p.h / 2, H - p.h / 2);
+  }
+
+  function updatePlayer2(dt){
+    const a = state.ai;
+    let dir = 0;
+    const up = state.keys.has('p2up');
+    const down = state.keys.has('p2down');
+    if (up && !down) dir = -1;
+    else if (down && !up) dir = 1;
+
+    if (dir !== 0){
+      a.y += dir * a.speed * dt;
+      state.usingPointer2 = false;
+    } else if (state.usingPointer2){
+      a.y += (state.pointerY2 - a.y) * Math.min(1, dt * 22);
+    }
+    a.y = clamp(a.y, a.h / 2, H - a.h / 2);
   }
 
   function predictY(b, targetX){
@@ -1059,7 +1233,8 @@
     if (state.mode === 'over'){ updateParticles(dt); return; }
 
     updatePlayer(dt);
-    updateAI(dt);
+    if (settings.mode === '2p') updatePlayer2(dt);
+    else updateAI(dt);
     moveBall(dt);
     updateParticles(dt);
   }
@@ -1124,9 +1299,9 @@
     ctx.font = '700 19px "Segoe UI", Tahoma, sans-serif';
     ctx.fillStyle = 'rgba(148,163,184,.95)';
     ctx.textAlign = 'left';
-    ctx.fillText(t('you'), 118, 96);
+    ctx.fillText(settings.mode === '2p' ? t('p1') : t('you'), 118, 96);
     ctx.textAlign = 'right';
-    ctx.fillText(t('computer'), W - 118, 96);
+    ctx.fillText(settings.mode === '2p' ? t('p2') : t('computer'), W - 118, 96);
 
     ctx.font = '800 84px "Segoe UI", Tahoma, sans-serif';
     ctx.textAlign = 'left';
@@ -1204,6 +1379,9 @@
       setScore(who, n){ state.score[who] = n; },
       setDifficulty(d){ draft.difficulty = DIFFS[d] ? d : 'normal'; applySettings(); },
       setTarget(n){ draft.target = TARGETS.includes(n) ? n : 7; applySettings(); },
+      setMode(m){ draft.mode = m === '2p' ? '2p' : '1p'; applySettings(); startMatch(); },
+      fs(){ return fsOn; },
+      toggleFs(){ setFullscreen(!fsOn, true); },
       setLang(l){ setLang(l === 'en' ? 'en' : 'ar'); },
       state(){
         return {
@@ -1212,7 +1390,10 @@
           score: { player: state.score.player, ai: state.score.ai },
           difficulty: settings.difficulty,
           target: settings.target,
+          playerMode: settings.mode,
+          fullscreen: fsOn,
           lang: lang,
+          keys: Array.from(state.keys),
           ball: { x: state.ball.x, y: state.ball.y, vx: state.ball.vx, vy: state.ball.vy, speed: state.ball.speed },
           playerY: state.player.y,
           aiY: state.ai.y

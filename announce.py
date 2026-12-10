@@ -57,14 +57,25 @@ def main():
                         continue
                     p, a = rec.get("player", 0), rec.get("ai", 0)
                     lang = rec.get("lang") or "ar"
+                    mode = rec.get("mode") or "1p"
                     voice = VOICES.get(lang, VOICES["ar"])
                     if lang == "en":
-                        if rec.get("winner") == "player":
+                        if mode == "2p":
+                            if rec.get("winner") == "player":
+                                msg = f"Local match: Player 1 wins {p} to {a}."
+                            else:
+                                msg = f"Local match: Player 2 wins {a} to {p}."
+                        elif rec.get("winner") == "player":
                             msg = f"Game over. You won {p} to {a}. Well done!"
                         else:
                             msg = f"Game over. The computer won {a} to {p}. Try again."
                     else:
-                        if rec.get("winner") == "player":
+                        if mode == "2p":
+                            if rec.get("winner") == "player":
+                                msg = f"مباراة محلية: اللاعب 1 يفوز {p} على {a}."
+                            else:
+                                msg = f"مباراة محلية: اللاعب 2 يفوز {a} على {p}."
+                        elif rec.get("winner") == "player":
                             msg = f"انتهت اللعبة. أنت كسبت {p} على {a}. مبروك!"
                         else:
                             msg = f"انتهت اللعبة. الكمبيوتر كسب {a} على {p}. حاول مرة أخرى."
