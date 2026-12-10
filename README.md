@@ -6,6 +6,11 @@
 
 **أنشأها:** Mohamed Khamis
 
+## روابط
+
+- المستودع: https://github.com/mohamedkk20005-ctrl/pong-game
+- الإصدار التنفيذي: https://github.com/mohamedkk20005-ctrl/pong-game/releases/tag/v1.0.0
+
 ## المميزات
 
 - لعب ضد الكمبيوتر بثلاث صعوبات (سهل / متوسط / صعب) وسرعات كرة مختلفة.
