@@ -1,5 +1,5 @@
-const CACHE = 'pong-v1.2.1';
-const ASSETS = './', './index.html', './logo.png', './logo-192.png', './logo-512.png', './maskable-512.png', './manifest.json';
+const CACHE = 'pong-v1.2.2';
+const ASSETS = ['./', './index.html', './logo.png', './logo-192.png', './logo-512.png', './maskable-512.png', './manifest.json'];
 
 self.addEventListener('install', e => {
   e.waitUntil(
