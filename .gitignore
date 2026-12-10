@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+build/
+dist/build/
+dist/results.jsonl
+Pong-standalone.zip
+pong-share.zip
+.venv/

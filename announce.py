@@ -1,0 +1,71 @@
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+
+BASE = os.path.dirname(os.path.abspath(__file__))
+LOG = os.path.join(BASE, "results.jsonl")
+VOICE = "ar-SA-ZariyahNeural"
+
+
+def which(name):
+    return shutil.which(name)
+
+
+EDGE = which("edge-tts") or r"C:\Users\MSI\AppData\Local\hermes\installs\bcd78cb13781c003\environments\73444e98f3534329b7c09171ed71d604\venv\Scripts\edge-tts"
+FFPLAY = which("ffplay") or r"C:\Users\MSI\AppData\Local\hermes\tools\ffmpeg-9.0.1-win32-x64\bin\ffplay"
+TMP = os.path.join(BASE, "_voice.mp3")
+
+
+def speak(text):
+    try:
+        subprocess.run(
+            [EDGE, "--voice", VOICE, "--text", text, "--write-media", TMP],
+            check=True, timeout=40,
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
+        subprocess.run(
+            [FFPLAY, "-nodisp", "-autoexit", "-loglevel", "quiet", "-volume", "100", TMP],
+            check=False, timeout=40,
+        )
+    except Exception as e:
+        print("voice failed:", e, flush=True)
+
+
+def main():
+    seen = 0
+    print("announcer ready", flush=True)
+    while True:
+        try:
+            if os.path.exists(LOG):
+                with open(LOG, "r", encoding="utf-8") as f:
+                    lines = f.readlines()
+                if len(lines) < seen:  # file was reset
+                    seen = 0
+                while seen < len(lines):
+                    line = lines[seen].strip()
+                    seen += 1
+                    if not line:
+                        continue
+                    try:
+                        rec = json.loads(line)
+                    except Exception:
+                        continue
+                    if rec.get("debug") or "winner" not in rec:
+                        continue
+                    p, a = rec.get("player", 0), rec.get("ai", 0)
+                    if rec.get("winner") == "player":
+                        msg = f"انتهت اللعبة. أنت كسبت {p} على {a}. مبروك!"
+                    else:
+                        msg = f"انتهت اللعبة. الكمبيوتر كسب {a} على {p}. حاول مرة أخرى."
+                    print("RESULT", rec, flush=True)
+                    speak(msg)
+        except Exception as e:
+            print("announcer error:", e, flush=True)
+        time.sleep(1.0)
+
+
+if __name__ == "__main__":
+    main()
