@@ -456,8 +456,15 @@
     },
     set(s){
       try { localStorage.setItem('pong.settings.v1', JSON.stringify(s)); } catch (e) {}
+      syncSettings();
     }
   };
+  function syncSettings(){
+    try {
+      const a = window.pywebview && pywebview.api;
+      if (a && a.save_settings) a.save_settings(JSON.stringify(settings)).then(() => {}, () => {});
+    } catch (e) {}
+  }
 
   let settings = Object.assign({ difficulty: 'normal', target: 7, sound: true, lang: 'ar' }, store.get() || {});
   let lang = settings.lang === 'en' ? 'en' : 'ar';
@@ -1216,10 +1223,33 @@
     };
   }
 
-  updateBadges();
-  soundBtn.textContent = muted ? '🔇' : '🔊';
-  applyLang();
-  setTimeout(frame, 16);
+  const APP_MODE = /[?&]app=1/.test(location.search);
+  (async function boot(){
+    let a = null;
+    if (APP_MODE){
+      for (let i = 0; i < 50 && !a; i++){
+        a = window.pywebview && window.pywebview.api;
+        if (!a) await new Promise(r => setTimeout(r, 100));
+      }
+    }
+    try {
+      if (a && a.get_settings){
+        const raw = await a.get_settings();
+        if (raw){
+          const s = JSON.parse(raw);
+          if (DIFFS[s.difficulty] && TARGETS.includes(s.target) && typeof s.sound === 'boolean' && (s.lang === 'en' || s.lang === 'ar')){
+            settings = Object.assign(settings, s);
+            lang = settings.lang;
+            muted = !settings.sound;
+          }
+        }
+      }
+    } catch (e) {}
+    updateBadges();
+    soundBtn.textContent = muted ? '🔇' : '🔊';
+    applyLang();
+    setTimeout(frame, 16);
+  })();
 })();
 </script>
 </body>

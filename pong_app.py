@@ -26,6 +26,27 @@ def resource(name):
 
 INDEX = resource('index.html')
 LOG_PATH = os.path.join(APP_DIR, 'results.jsonl')
+SETTINGS_PATH = os.path.join(APP_DIR, 'settings.json')
+
+
+class SettingsApi:
+    def __init__(self, path):
+        self.path = path
+
+    def get_settings(self):
+        try:
+            with open(self.path, encoding='utf-8') as f:
+                return f.read()
+        except Exception:
+            return '{}'
+
+    def save_settings(self, data):
+        try:
+            with open(self.path, 'w', encoding='utf-8') as f:
+                f.write(data)
+            return True
+        except Exception:
+            return False
 
 
 def which_tool(name, extras=()):
@@ -232,11 +253,12 @@ def main():
 
     win = webview.create_window(
         'بينغ بونغ',
-        url='http://127.0.0.1:8765/',
+        url='http://127.0.0.1:8765/?app=1',
         width=width,
         height=height,
         resizable=False,
         confirm_close=True,
+        js_api=SettingsApi(SETTINGS_PATH),
     )
     webview.start()
     stop.set()
