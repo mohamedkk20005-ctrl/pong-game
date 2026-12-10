@@ -44,12 +44,12 @@ EDGE = which_tool('edge-tts', (HERMES_VENV,))
 FFPLAY = which_tool('ffplay', (HERMES_FFPLAY,))
 
 
-def speak(text):
+def speak(text, voice='ar-SA-ZariyahNeural'):
     if EDGE and FFPLAY:
         mp3 = os.path.join(tempfile.gettempdir(), 'pong_announce.mp3')
         try:
             subprocess.run(
-                [EDGE, '--voice', 'ar-SA-ZariyahNeural', '--text', text, '--write-media', mp3],
+                [EDGE, '--voice', voice, '--text', text, '--write-media', mp3],
                 check=True, timeout=40, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
             )
             subprocess.run(
@@ -88,12 +88,27 @@ def announcer(stop, log_path):
                     if rec.get('debug') or 'winner' not in rec:
                         continue
                     p, a = rec.get('player', 0), rec.get('ai', 0)
-                    if rec['winner'] == 'player':
-                        msg = f'انتهت اللعبة. أنت كسبت {p} على {a}. مبروك!'
+                    lang = rec.get('lang') or 'ar'
+                    if lang == 'en':
+                        voice = 'en-US-GuyNeural'
+                        if rec['winner'] == 'player':
+                            msg = f"Game over. You won {p} to {a}. Well done!"
+                        else:
+                            msg = f"Game over. The computer won {a} to {p}. Try again."
                     else:
-                        msg = f'انتهت اللعبة. الكمبيوتر كسب {a} على {p}. حاول مرة أخرى.'
+                        voice = 'ar-SA-ZariyahNeural'
+                        if rec['winner'] == 'player':
+                            msg = f'انتهت اللعبة. أنت كسبت {p} على {a}. مبروك!'
+                        else:
+                            msg = f'انتهت اللعبة. الكمبيوتر كسب {a} على {p}. حاول مرة أخرى.'
                     print('RESULT', rec, flush=True)
-                    speak(msg)
+                    try:
+                        announce_log = os.path.join(os.path.dirname(log_path), 'announcer.log')
+                        with open(announce_log, 'a', encoding='utf-8') as lf:
+                            lf.write(time.strftime('%Y-%m-%d %H:%M:%S') + '\t' + lang + '\t' + str(rec.get('winner')) + '\t' + msg + '\n')
+                    except Exception:
+                        pass
+                    speak(msg, voice)
         except Exception as e:
             print('announcer error:', e, file=sys.stderr, flush=True)
         time.sleep(1)

@@ -9,7 +9,7 @@
 ## روابط
 
 - المستودع: https://github.com/mohamedkk20005-ctrl/pong-game
-- الإصدار التنفيذي: https://github.com/mohamedkk20005-ctrl/pong-game/releases/tag/v1.0.0
+- الإصدار التنفيذي: https://github.com/mohamedkk20005-ctrl/pong-game/releases/tag/v1.1.0
 
 ## المميزات
 
@@ -19,6 +19,7 @@
 - كرة بفيضان وجسيمات وصدى صوتي عند التصادم.
 - تنبيه صوتي عربي عند نهاية الجولة (مع بديل beep إن لم يتوفر مُولّد الصوت).
 - نسخة EXE مستقلة (PyInstaller) لا تحتاج Python، ونسخة مصدر تعمل على سيرفر محلي/متصفح.
+- واجهة عربية وإنجليزية مع مبدل سريع 🌐 يحفظ اختيار اللغة، والتنبيه الصوتي يتبع اللغة.
 
 ## الحصول على اللعبة
 
@@ -50,6 +51,10 @@ python announce.py
 - `P` أو `Esc`: إيقاف مؤقت / متابعة / قائمة حسب السياق.
 - `R`: إعادة المبارة.
 - `M`: كتم / إلغاء الكتم.
+
+## اللغة
+
+الواجهة بالعربية والإنجليزية. اضغط زر 🌐 في الأعلى للتبديل، ويُحفظ الاختيار على الجهاز. التنبيه الصوتي عند نهاية الجولة يُصدر باللغة المختارة (عربي أو إنجليزي).
 
 ## الإعدادات
 
@@ -90,3 +95,11 @@ pyinstaller --noconfirm --onefile --windowed --name Pong --add-data "index.html;
 MIT — راجع ملف `LICENSE`.
 
 أنشأه Mohamed Khamis.
+
+---
+
+## English
+
+PONG is a classic arcade pong game for Windows 11, built with Python and PyWebView. It includes a start menu, difficulty levels (Easy / Medium / Hard), scoring targets (3 / 5 / 7 / 10), pause, restart, mute, and a voice alert at the end of each match. The interface is available in Arabic and English: press the 🌐 button in the header to switch, and your choice is saved on the device. The voice alert is spoken in the selected language (Arabic or English).
+
+Download `Pong.exe` from the Releases page and run it — no Python required. The source is in this repository; build a new EXE with `build_exe.bat` (requires Python, pyinstaller, and pywebview). MIT License, created by Mohamed Khamis.

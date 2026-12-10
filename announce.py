@@ -7,7 +7,7 @@ import time
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 LOG = os.path.join(BASE, "results.jsonl")
-VOICE = "ar-SA-ZariyahNeural"
+VOICES = {"ar": "ar-SA-ZariyahNeural", "en": "en-US-GuyNeural"}
 
 
 def which(name):
@@ -19,10 +19,10 @@ FFPLAY = which("ffplay") or r"C:\Users\MSI\AppData\Local\hermes\tools\ffmpeg-9.0
 TMP = os.path.join(BASE, "_voice.mp3")
 
 
-def speak(text):
+def speak(text, voice="ar-SA-ZariyahNeural"):
     try:
         subprocess.run(
-            [EDGE, "--voice", VOICE, "--text", text, "--write-media", TMP],
+            [EDGE, "--voice", voice, "--text", text, "--write-media", TMP],
             check=True, timeout=40,
             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
         )
@@ -56,12 +56,20 @@ def main():
                     if rec.get("debug") or "winner" not in rec:
                         continue
                     p, a = rec.get("player", 0), rec.get("ai", 0)
-                    if rec.get("winner") == "player":
-                        msg = f"انتهت اللعبة. أنت كسبت {p} على {a}. مبروك!"
+                    lang = rec.get("lang") or "ar"
+                    voice = VOICES.get(lang, VOICES["ar"])
+                    if lang == "en":
+                        if rec.get("winner") == "player":
+                            msg = f"Game over. You won {p} to {a}. Well done!"
+                        else:
+                            msg = f"Game over. The computer won {a} to {p}. Try again."
                     else:
-                        msg = f"انتهت اللعبة. الكمبيوتر كسب {a} على {p}. حاول مرة أخرى."
-                    print("RESULT", rec, flush=True)
-                    speak(msg)
+                        if rec.get("winner") == "player":
+                            msg = f"انتهت اللعبة. أنت كسبت {p} على {a}. مبروك!"
+                        else:
+                            msg = f"انتهت اللعبة. الكمبيوتر كسب {a} على {p}. حاول مرة أخرى."
+                    print("RESULT", lang, rec, flush=True)
+                    speak(msg, voice)
         except Exception as e:
             print("announcer error:", e, flush=True)
         time.sleep(1.0)

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>بينغ بونغ — لعبة كاملة</title>
+<title data-i18n="title">بينغ بونغ — لعبة كاملة</title>
 <style>
   :root{
     --bg:#070b14;
@@ -157,16 +157,17 @@
 <body>
 <div class="app">
   <header>
-    <div class="brand">🏓 <span>بينغ بونغ</span></div>
+    <div class="brand">🏓 <span data-i18n="brand">بينغ بونغ</span></div>
     <div class="badges">
       <div class="goal" id="diffBadge">الصعوبة: متوسط</div>
       <div class="goal" id="targetBadge">أول إلى 7</div>
     </div>
     <div class="tools">
-      <button id="menuBtn" title="القائمة" aria-label="القائمة">☰</button>
-      <button id="settingsBtn" title="الإعدادات" aria-label="الإعدادات">⚙</button>
-      <button id="soundBtn" title="الصوت" aria-label="الصوت">🔊</button>
-      <button id="pauseBtn" title="إيقاف مؤقت" aria-label="إيقاف مؤقت">⏸</button>
+      <button id="langBtn" title="اللغة / Language" aria-label="اللغة / Language">🌐 English</button>
+      <button id="menuBtn" data-i18n-attr="menu" title="القائمة" aria-label="القائمة">☰</button>
+      <button id="settingsBtn" data-i18n-attr="settings" title="الإعدادات" aria-label="الإعدادات">⚙</button>
+      <button id="soundBtn" data-i18n-attr="sound" title="الصوت" aria-label="الصوت">🔊</button>
+      <button id="pauseBtn" data-i18n-attr="pause" title="إيقاف مؤقت" aria-label="إيقاف مؤقت">⏸</button>
     </div>
   </header>
 
@@ -176,25 +177,25 @@
 
       <section class="card" id="panelMenu">
         <div class="badge">PONG</div>
-        <h1>بينغ بونغ</h1>
-        <p>لعبة كلاسيكية ضد الكمبيوتر. اجمع النقاط قبله، واختر الصعوبة وعدد النقاط من الإعدادات.</p>
+        <h1 data-i18n="menuTitle">بينغ بونغ</h1>
+        <p data-i18n="menuDesc">لعبة كلاسيكية ضد الكمبيوتر. اجمع النقاط قبله، واختر الصعوبة وعدد النقاط من الإعدادات.</p>
         <div class="scoreboard" id="menuStats"></div>
-        <button class="btn" id="btnPlay">ابدأ اللعبة</button>
+        <button class="btn" id="btnPlay" data-i18n="play">ابدأ اللعبة</button>
         <div class="btnrow">
-          <button class="btn ghost" id="btnSettingsFromMenu">الإعدادات</button>
+          <button class="btn ghost" id="btnSettingsFromMenu" data-i18n="settings">الإعدادات</button>
         </div>
-        <p class="tips">
+        <p class="tips" id="menuTips">
           الماوس / اللمس للتحكم • <kbd>W</kbd>/<kbd>S</kbd> أو <kbd>↑</kbd>/<kbd>↓</kbd><br>
           <kbd>P</kbd> إيقاف • <kbd>M</kbd> صوت • <kbd>R</kbd> إعادة • <kbd>Esc</kbd> قائمة
         </p>
       </section>
 
       <section class="card" id="panelSettings" hidden>
-        <div class="badge">الإعدادات</div>
-        <h1>تخصيص اللعبة</h1>
+        <div class="badge" data-i18n="settings">الإعدادات</div>
+        <h1 data-i18n="settingsTitle">تخصيص اللعبة</h1>
 
         <div class="field">
-          <span class="flabel">الصعوبة</span>
+          <span class="flabel" data-i18n="difficultyLabel">الصعوبة</span>
           <div class="seg" id="diffSeg">
             <button type="button" data-value="easy">سهل</button>
             <button type="button" data-value="normal">متوسط</button>
@@ -204,24 +205,24 @@
         </div>
 
         <div class="field">
-          <span class="flabel">النقاط للفوز</span>
+          <span class="flabel" data-i18n="pointsLabel">النقاط للفوز</span>
           <div class="seg" id="targetSeg">
             <button type="button" data-value="3">3</button>
             <button type="button" data-value="5">5</button>
             <button type="button" data-value="7">7</button>
             <button type="button" data-value="10">10</button>
           </div>
-          <p class="fnote">أقصر مباراة عند 3، وأطولها عند 10 نقطة.</p>
+          <p class="fnote" data-i18n="pointsNote">أقصر مباراة عند 3، وأطولها عند 10 نقطة.</p>
         </div>
 
         <label class="check" for="soundChk">
           <input type="checkbox" id="soundChk">
-          صوت اللعب والتحذيرات
+          <span data-i18n="soundLabel">صوت اللعب والتحذيرات</span>
         </label>
 
         <div class="btnrow">
-          <button class="btn ghost" id="btnSettingsCancel">رجوع</button>
-          <button class="btn" id="btnSettingsSave">حفظ والبدء</button>
+          <button class="btn ghost" id="btnSettingsCancel" data-i18n="cancel">رجوع</button>
+          <button class="btn" id="btnSettingsSave" data-i18n="save">حفظ والبدء</button>
         </div>
       </section>
 
@@ -242,7 +243,7 @@
 
   <div class="toast" id="toast" role="status"></div>
 
-  <footer>
+  <footer id="footer">
     استخدم <b>الماوس</b> أو <b>W/S</b>. اللعبة تنتهي عند النقاط المحددة، وسيصلك تنبيه صوتي على الجهاز لما تنتهي عند التشغيل عبر السيرفر.
   </footer>
 </div>
@@ -269,6 +270,9 @@
   const pauseBtn = document.getElementById('pauseBtn');
   const menuBtn = document.getElementById('menuBtn');
   const settingsBtn = document.getElementById('settingsBtn');
+  const langBtn = document.getElementById('langBtn');
+  const footer = document.getElementById('footer');
+  const menuTips = document.getElementById('menuTips');
   const toast = document.getElementById('toast');
   const diffBadge = document.getElementById('diffBadge');
   const targetBadge = document.getElementById('targetBadge');
@@ -286,6 +290,145 @@
     hard:   { label: 'صعب',   aiSpeed: 535, aiReaction: [0.8, 1.9], jitter: 16,  ball: [450, 520], note: 'الكمبيوتر سريع ودقيق، والكرة أسرع من أول مبارة.' }
   };
   const TARGETS = [3, 5, 7, 10];
+
+  const I18N = {
+    ar: {
+      title: 'بينغ بونغ — لعبة كاملة',
+      brand: 'بينغ بونغ',
+      lang: 'اللغة / Language',
+      menu: 'القائمة',
+      settings: 'الإعدادات',
+      sound: 'الصوت',
+      pause: 'إيقاف مؤقت',
+      canvasAria: 'لعب بينغ بونغ',
+      diffPrefix: 'الصعوبة: ',
+      targetPrefix: 'أول إلى ',
+      play: 'ابدأ اللعبة',
+      playAgain: 'العب مرة أخرى',
+      menuTitle: 'بينغ بونغ',
+      menuDesc: 'لعبة كلاسيكية ضد الكمبيوتر. اجمع النقاط قبله، واختر الصعوبة وعدد النقاط من الإعدادات.',
+      menuTips2: 'الماوس / اللمس • W/S • P إيقاف • M صوت',
+      menuTips: 'الماوس / اللمس للتحكم • <kbd>W</kbd>/<kbd>S</kbd> أو <kbd>↑</kbd>/<kbd>↓</kbd><br><kbd>P</kbd> إيقاف • <kbd>M</kbd> صوت • <kbd>R</kbd> إعادة • <kbd>Esc</kbd> قائمة',
+      settingsTitle: 'تخصيص اللعبة',
+      difficultyLabel: 'الصعوبة',
+      pointsLabel: 'النقاط للفوز',
+      pointsNote: 'أقصر مباراة عند 3، وأطولها عند 10 نقطة.',
+      soundLabel: 'صوت اللعب والتحذيرات',
+      cancel: 'رجوع',
+      save: 'حفظ والبدء',
+      pausedTitle: 'متوقف مؤقتًا',
+      pausedText: 'اللعبة موقوفة. اكمل عندما تكون جاهزًا.',
+      resume: 'متابعة',
+      pausedTips: 'P أو Esc متابعة • R إعادة • Esc قائمة',
+      overWin: 'فزت! 🏆',
+      overLose: 'الكمبيوتر فاز',
+      overWinText: 'سبقت الكمبيوتر بنتيجة {p} : {a}. الصعوبة: {d}.',
+      overLoseText: 'الكمبيوتر كسب بنتيجة {a} : {p}. الصعوبة: {d} — جرّب مرة أخرى.',
+      you: 'أنت',
+      computer: 'الكمبيوتر',
+      overTips: 'الصعوبة: {d} • الهدف: {n} نقطة',
+      toastServer: 'التنبيه الصوتي يحتاج تشغيل السيرفر (install.bat). اللعبة تعمل عادي.',
+      toastServer2: 'التنبيه الصوتي يحتاج تشغيل السيرفر (install.bat).',
+      footer: 'استخدم <b>الماوس</b> أو <b>W/S</b>. اللعبة تنتهي عند النقاط المحددة، وسيصلك تنبيه صوتي على الجهاز لما تنتهي عند التشغيل عبر السيرفر.',
+      diff: {
+        easy:   { label: 'سهل',   note: 'الكمبيوتر يتأخر ويخطئ أكثر، والكرة أبطأ.' },
+        normal: { label: 'متوسط', note: 'توازن عادل: الكمبيوتر يتبع بسرعة معتدلة.' },
+        hard:   { label: 'صعب',   note: 'الكمبيوتر سريع ودقيق، والكرة أسرع من أول مبارة.' }
+      }
+    },
+    en: {
+      title: 'Pong — full game',
+      brand: 'Pong',
+      lang: 'Language / اللغة',
+      menu: 'Menu',
+      settings: 'Settings',
+      sound: 'Sound',
+      pause: 'Pause',
+      canvasAria: 'Play Pong',
+      diffPrefix: 'Difficulty: ',
+      targetPrefix: 'First to ',
+      play: 'Start game',
+      playAgain: 'Play again',
+      menuTitle: 'Pong',
+      menuDesc: 'Classic game against the computer. Score points before it and choose the difficulty and target from settings.',
+      menuTips2: 'Mouse / touch • W/S • P pause • M sound',
+      menuTips: 'Mouse / touch to control • <kbd>W</kbd>/<kbd>S</kbd> or <kbd>↑</kbd>/<kbd>↓</kbd><br><kbd>P</kbd> pause • <kbd>M</kbd> sound • <kbd>R</kbd> restart • <kbd>Esc</kbd> menu',
+      settingsTitle: 'Game settings',
+      difficultyLabel: 'Difficulty',
+      pointsLabel: 'Points to win',
+      pointsNote: 'Shortest match at 3, longest at 10 points.',
+      soundLabel: 'Game and warning sounds',
+      cancel: 'Back',
+      save: 'Save & start',
+      pausedTitle: 'Paused',
+      pausedText: 'The game is paused. Resume when you are ready.',
+      resume: 'Resume',
+      pausedTips: 'P or Esc resume • R restart • Esc menu',
+      overWin: 'You won! 🏆',
+      overLose: 'The computer won',
+      overWinText: 'You beat the computer {p} : {a}. Difficulty: {d}.',
+      overLoseText: 'The computer won {a} : {p}. Difficulty: {d} — try again.',
+      you: 'You',
+      computer: 'Computer',
+      overTips: 'Difficulty: {d} • Target: {n} points',
+      toastServer: 'The voice alert needs the server (install.bat). The game still works.',
+      toastServer2: 'The voice alert needs the server (install.bat).',
+      footer: 'Use <b>mouse</b> or <b>W/S</b>. The game ends at the target score, and you will get a voice alert on the device when playing through the server.',
+      diff: {
+        easy:   { label: 'Easy',   note: 'The computer is slower and makes more mistakes; the ball is slower.' },
+        normal: { label: 'Medium', note: 'Fair balance: the computer follows at a moderate speed.' },
+        hard:   { label: 'Hard',   note: 'The computer is fast and precise, and the ball is faster than the first serve.' }
+      }
+    }
+  };
+
+  function t(key){
+    const dict = I18N[lang] || I18N.ar;
+    if (dict[key] !== undefined) return dict[key];
+    return I18N.ar[key] !== undefined ? I18N.ar[key] : key;
+  }
+  function diffLabel(key){
+    const d = (I18N[lang] || I18N.ar).diff[key] || I18N.ar.diff[key] || { label: key };
+    return d.label;
+  }
+  function diffHint(key){
+    const d = (I18N[lang] || I18N.ar).diff[key] || I18N.ar.diff[key] || { note: '' };
+    return d.note;
+  }
+  function fmt(template, map){
+    return String(template).replace(/{(\w+)}/g, (m, k) => (map[k] !== undefined ? map[k] : m));
+  }
+  function applyLang(){
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.title = t('title');
+    document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+    document.querySelectorAll('[data-i18n-attr]').forEach(el => {
+      el.setAttribute('title', t(el.dataset.i18n));
+      el.setAttribute('aria-label', t(el.dataset.i18n));
+    });
+    canvas.setAttribute('aria-label', t('canvasAria'));
+    langBtn.textContent = lang === 'ar' ? '🌐 English' : '🌐 العربية';
+    langBtn.title = t('lang');
+    langBtn.setAttribute('aria-label', t('lang'));
+    if (footer) footer.innerHTML = t('footer');
+    if (menuTips) menuTips.innerHTML = t('menuTips');
+    const settingsOpen = panelSettings && !panelSettings.hidden;
+    if (settingsOpen){
+      paintSeg();
+    } else if (state.mode === 'menu') showMenu();
+    else if (state.mode === 'paused') showPaused();
+    else if (state.mode === 'over') renderOver();
+    updateBadges();
+  }
+  function setLang(next){
+    lang = next === 'en' ? 'en' : 'ar';
+    settings.lang = lang;
+    if (typeof draft !== 'undefined' && draft) draft.lang = lang;
+    store.set(settings);
+    applyLang();
+  }
+
 
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   function fitCanvas(){
@@ -307,6 +450,7 @@
         const s = JSON.parse(raw);
         if (!DIFFS[s.difficulty] || !TARGETS.includes(s.target)) return null;
         if (typeof s.sound !== 'boolean') return null;
+        if (s.lang !== 'en') s.lang = 'ar';
         return s;
       } catch (e) { return null; }
     },
@@ -315,7 +459,8 @@
     }
   };
 
-  let settings = Object.assign({ difficulty: 'normal', target: 7, sound: true }, store.get() || {});
+  let settings = Object.assign({ difficulty: 'normal', target: 7, sound: true, lang: 'ar' }, store.get() || {});
+  let lang = settings.lang === 'en' ? 'en' : 'ar';
   let muted = !settings.sound;
 
   const state = {
@@ -452,8 +597,8 @@
   }
 
   function updateBadges(){
-    diffBadge.textContent = 'الصعوبة: ' + DIFFS[settings.difficulty].label;
-    targetBadge.textContent = 'أول إلى ' + settings.target;
+    diffBadge.textContent = t('diffPrefix') + diffLabel(settings.difficulty);
+    targetBadge.textContent = t('targetPrefix') + settings.target;
   }
   function diff(){ return DIFFS[settings.difficulty]; }
 
@@ -526,25 +671,29 @@
       sfxFail();
       confetti(50, ['#ff8a65', '#fb7185', '#f8fafc']);
     }
+    renderOver();
+    sendResult();
+  }
+
+  function renderOver(){
     const p = state.score.player, a = state.score.ai;
-    const win = winner === 'player';
+    const win = state.winner === 'player';
     ovBadge.textContent = win ? 'MATCH WIN' : 'GAME OVER';
     ovBadge.style.color = win ? '#a7f3d0' : '#fecaca';
     ovBadge.style.background = win ? 'rgba(74,222,128,.12)' : 'rgba(248,113,113,.12)';
     ovBadge.style.borderColor = win ? 'rgba(74,222,128,.35)' : 'rgba(248,113,113,.35)';
-    ovTitle.textContent = win ? 'فزت! 🏆' : 'الكمبيوتر فاز';
+    ovTitle.textContent = win ? t('overWin') : t('overLose');
     ovText.textContent = win
-      ? 'سبقت الكمبيوتر بنتيجة ' + p + ' : ' + a + '. الصعوبة: ' + diff().label + '.'
-      : 'الكمبيوتر كسب بنتيجة ' + a + ' : ' + p + '. الصعوبة: ' + diff().label + ' — جرّب مرة أخرى.';
+      ? fmt(t('overWinText'), { p: p, a: a, d: diffLabel(settings.difficulty) })
+      : fmt(t('overLoseText'), { p: p, a: a, d: diffLabel(settings.difficulty) });
     ovStats.innerHTML =
-      '<div class="side"><span class="num">' + p + '</span><span class="lbl">أنت</span></div>' +
+      '<div class="side"><span class="num">' + p + '</span><span class="lbl">' + t('you') + '</span></div>' +
       '<div class="dash">:</div>' +
-      '<div class="side"><span class="num">' + a + '</span><span class="lbl">الكمبيوتر</span></div>';
-    ovBtn.textContent = 'العب مرة أخرى';
-    ovBtn2.textContent = 'القائمة';
-    ovTips.textContent = 'الصعوبة: ' + diff().label + ' • الهدف: ' + settings.target + ' نقطة';
+      '<div class="side"><span class="num">' + a + '</span><span class="lbl">' + t('computer') + '</span></div>';
+    ovBtn.textContent = t('playAgain');
+    ovBtn2.textContent = t('menu');
+    ovTips.textContent = fmt(t('overTips'), { d: diffLabel(settings.difficulty), n: settings.target });
     showPanel('game');
-    sendResult();
   }
 
   function showPaused(){
@@ -552,15 +701,15 @@
     ovBadge.style.color = '#fde68a';
     ovBadge.style.background = 'rgba(253,230,138,.12)';
     ovBadge.style.borderColor = 'rgba(253,230,138,.35)';
-    ovTitle.textContent = 'متوقف مؤقتًا';
-    ovText.textContent = 'اللعبة موقوفة. اكمل عندما تكون جاهزًا.';
+    ovTitle.textContent = t('pausedTitle');
+    ovText.textContent = t('pausedText');
     ovStats.innerHTML =
-      '<div class="side"><span class="num">' + state.score.player + '</span><span class="lbl">أنت</span></div>' +
+      '<div class="side"><span class="num">' + state.score.player + '</span><span class="lbl">' + t('you') + '</span></div>' +
       '<div class="dash">:</div>' +
-      '<div class="side"><span class="num">' + state.score.ai + '</span><span class="lbl">الكمبيوتر</span></div>';
-    ovBtn.textContent = 'متابعة';
-    ovBtn2.textContent = 'الإعدادات';
-    ovTips.textContent = 'P أو Esc متابعة • R إعادة • Esc قائمة';
+      '<div class="side"><span class="num">' + state.score.ai + '</span><span class="lbl">' + t('computer') + '</span></div>';
+    ovBtn.textContent = t('resume');
+    ovBtn2.textContent = t('settings');
+    ovTips.textContent = t('pausedTips');
     showPanel('game');
   }
 
@@ -573,12 +722,12 @@
     ovBadge.style.color = '#9fe8f2';
     ovBadge.style.background = 'rgba(77,208,225,.12)';
     ovBadge.style.borderColor = 'rgba(77,208,225,.35)';
-    ovTitle.textContent = 'بينغ بونغ';
-    ovText.textContent = 'لعبة كلاسيكية ضد الكمبيوتر. اختر الصعوبة والهدف، ثم ابدأ.';
+    ovTitle.textContent = t('menuTitle');
+    ovText.textContent = t('menuDesc');
     ovStats.innerHTML = '';
-    ovBtn.textContent = 'ابدأ اللعبة';
-    ovBtn2.textContent = 'الإعدادات';
-    ovTips.textContent = 'الماوس / اللمس • W/S • P إيقاف • M صوت';
+    ovBtn.textContent = t('play');
+    ovBtn2.textContent = t('settings');
+    ovTips.textContent = t('menuTips2');
     showPanel('menu');
   }
 
@@ -590,6 +739,7 @@
       winner: state.winner,
       difficulty: settings.difficulty,
       target: settings.target,
+      lang: settings.lang,
       ts: Date.now()
     };
     try {
@@ -599,10 +749,10 @@
         body: JSON.stringify(payload)
       }).then(() => { serverReady = true; })
         .catch(() => {
-          if (!serverReady) toastMsg('التنبيه الصوتي يحتاج تشغيل السيرفر (install.bat). اللعبة تعمل عادي.');
+          if (!serverReady) toastMsg(t('toastServer'));
         });
     } catch (e) {
-      if (!serverReady) toastMsg('التنبيه الصوتي يحتاج تشغيل السيرفر (install.bat).');
+      if (!serverReady) toastMsg(t('toastServer2'));
     }
   }
 
@@ -615,7 +765,8 @@
     diffSeg.querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.value === draft.difficulty));
     targetSeg.querySelectorAll('button').forEach(b => b.classList.toggle('active', Number(b.dataset.value) === draft.target));
     soundChk.checked = draft.sound;
-    diffNote.textContent = DIFFS[draft.difficulty].note;
+    diffSeg.querySelectorAll('button').forEach(b => { b.textContent = diffLabel(b.dataset.value); });
+    diffNote.textContent = diffHint(draft.difficulty);
   }
 
   function openSettings(from){
@@ -747,6 +898,7 @@
 
   document.getElementById('btnPlay').addEventListener('click', () => { applySettings(); startMatch(); });
   document.getElementById('btnSettingsFromMenu').addEventListener('click', () => openSettings('menu'));
+  langBtn.addEventListener('click', () => setLang(lang === 'ar' ? 'en' : 'ar'));
   settingsBtn.addEventListener('click', () => {
     if (state.mode === 'play' || state.mode === 'serve'){
       settingsPausedMode = state.mode;
@@ -965,9 +1117,9 @@
     ctx.font = '700 19px "Segoe UI", Tahoma, sans-serif';
     ctx.fillStyle = 'rgba(148,163,184,.95)';
     ctx.textAlign = 'left';
-    ctx.fillText('أنت', 118, 96);
+    ctx.fillText(t('you'), 118, 96);
     ctx.textAlign = 'right';
-    ctx.fillText('الكمبيوتر', W - 118, 96);
+    ctx.fillText(t('computer'), W - 118, 96);
 
     ctx.font = '800 84px "Segoe UI", Tahoma, sans-serif';
     ctx.textAlign = 'left';
@@ -1045,6 +1197,7 @@
       setScore(who, n){ state.score[who] = n; },
       setDifficulty(d){ draft.difficulty = DIFFS[d] ? d : 'normal'; applySettings(); },
       setTarget(n){ draft.target = TARGETS.includes(n) ? n : 7; applySettings(); },
+      setLang(l){ setLang(l === 'en' ? 'en' : 'ar'); },
       state(){
         return {
           mode: state.mode,
@@ -1052,6 +1205,7 @@
           score: { player: state.score.player, ai: state.score.ai },
           difficulty: settings.difficulty,
           target: settings.target,
+          lang: lang,
           ball: { x: state.ball.x, y: state.ball.y, vx: state.ball.vx, vy: state.ball.vy, speed: state.ball.speed },
           playerY: state.player.y,
           aiY: state.ai.y
@@ -1064,7 +1218,7 @@
 
   updateBadges();
   soundBtn.textContent = muted ? '🔇' : '🔊';
-  showMenu();
+  applyLang();
   setTimeout(frame, 16);
 })();
 </script>
