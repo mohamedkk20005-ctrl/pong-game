@@ -9,7 +9,7 @@ if errorlevel 1 (
   exit /b 1
 )
 
-pyinstaller --noconfirm --onefile --windowed --name Pong --add-data "index.html;." pong_app.py
+pyinstaller --noconfirm --onefile --windowed --name Pong --icon "app.ico" --add-data "index.html;." --add-data "logo.png;." pong_app.py
 echo.
 echo Done: dist\Pong.exe
 pause

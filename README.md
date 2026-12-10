@@ -9,7 +9,7 @@
 ## روابط
 
 - المستودع: https://github.com/mohamedkk20005-ctrl/pong-game
-- الإصدار التنفيذي: https://github.com/mohamedkk20005-ctrl/pong-game/releases/tag/v1.2.0
+- الإصدار التنفيذي: https://github.com/mohamedkk20005-ctrl/pong-game/releases/tag/v1.2.1
 
 ## المميزات
 
@@ -21,7 +21,8 @@
 - نسخة EXE مستقلة (PyInstaller) لا تحتاج Python، ونسخة مصدر تعمل على سيرفر محلي/متصفح.
 - واجهة عربية وإنجليزية مع مبدل سريع 🌐 يحفظ اختيار اللغة، والتنبيه الصوتي يتبع اللغة.
 - وضع اللاعبين المحلي (لاعبان على نفس الجهاز): P1 W/S و P2 ↑/↓ أو اضغط بملفين، مع اختيار هدف الفوز من الإعدادات.
-- وضع النافذة/ملء الشاشة من زر ⛶ في الشريط العلوي أو من قسم «الشاشة» في الإعدادات، ويُحفظ الاختيار.
+- وضع النافذة/ملء الشاشة من زر ⛶ منفصل في الشريط العلوي (مفصول عن قوائم الأزرار)، ويُحفظ الاختيار.
+- شعار التطبيق وأيقونة EXE (`logo.png` / `app.ico`) بدل أيقونة بايثون، مع شعار في شريط العنوان والـfavicon.
 
 ## الحصول على اللعبة
 
@@ -64,7 +65,15 @@ python announce.py
 
 ## الشاشة
 
-زر ⛶ في الشريط العلوي يبدّل بين وضع النافذة وملء الشاشة، ونفس الخيار في الإعدادات تحت «الشاشة». يُحفظ الاختيار في `settings.json` مع بقية الإعدادات.
+زر ⛶ المنفصل في الشريط العلوي (مفصول عن قوائم الأزرار بفاصل بصري) يبدّل بين وضع النافذة وملء الشاشة. لا يوجد خيار شاشة داخل الإعدادات حتى لا يتداخل مع القوائم. يُحفظ الاختيار في `settings.json` مع بقية الإعدادات ويُطبّق عند بدء التشغيل.
+
+## أندرويد (PWA)
+
+النسخة لأندرويد هي تطبيق ويقابل تثبيت (PWA) من صفحة GitHub Pages:
+
+https://mohamedkk20005-ctrl.github.io/pong-game/
+
+افتح الرابط من متصفح أندرويد ثم اختر «إضافة إلى الشاشة الرئيسية» (Add to Home screen). تعمل اللعبة دون اتصال بعد التحميل، وتدعم الوضع المحلي للاعبين واللغتين، ويُنطق التنبيه الصوتي بصوت الجهاز (Web Speech) عندما لا يوجد سيرفر. ملفات PWA: `manifest.json` و`sw.js` وأيقونات `logo-192.png` / `logo-512.png` / `maskable-512.png`.
 
 ## الإعدادات
 
@@ -77,7 +86,7 @@ python announce.py
 المتطلبات: Python 3.10+، `pyinstaller`، `pywebview`.
 
 ```bat
-pyinstaller --noconfirm --onefile --windowed --name Pong --add-data "index.html;." pong_app.py
+pyinstaller --noconfirm --onefile --windowed --name Pong --icon "app.ico" --add-data "index.html;." --add-data "logo.png;." pong_app.py
 ```
 
 الملف الناتج: `dist/Pong.exe`. أو شغّل `build_exe.bat`.
@@ -93,6 +102,8 @@ pyinstaller --noconfirm --onefile --windowed --name Pong --add-data "index.html;
 | `install.bat` | يبدأ `dist/Pong.exe` |
 | `install_browser.bat` | يشغّل السيرفر والتنبيه ويفتح المتصفح |
 | `build_exe.bat` | يبني `dist/Pong.exe` بـ PyInstaller |
+| `manifest.json` / `sw.js` | نسخة أندرويد PWA (التثبيت/العمل دون اتصال) |
+| `logo.png` / `app.ico` / `logo-192.png` / `logo-512.png` / `maskable-512.png` | شعار التطبيق وأيقونة EXE وأيقونات PWA |
 | `dist/Pong.exe` | النسخة التنفيذية الجاهزة |
 | `docs/cover.png` | صورة الغلاف (1200×630) |
 | `tools/make_cover.py` | سكربت توليد صورة الغلاف |
@@ -110,6 +121,6 @@ MIT — راجع ملف `LICENSE`.
 
 ## English
 
-PONG is a classic arcade pong game for Windows 11, built with Python and PyWebView. It includes a start menu, difficulty levels (Easy / Medium / Hard), scoring targets (3 / 5 / 7 / 10), pause, restart, mute, and a voice alert at the end of each match. The interface is available in Arabic and English: press the 🌐 button in the header to switch, and your choice is saved (in `settings.json` next to the EXE, or in the browser's local storage). It includes a local two-player mode (P1 W/S, P2 arrows or two fingers, shared target) and a windowed/fullscreen toggle (header ⛶ button or Settings > Screen), both persisted. The voice alert is spoken in the selected language (Arabic or English).
+PONG is a classic arcade pong game for Windows 11, built with Python and PyWebView. It includes a start menu, difficulty levels (Easy / Medium / Hard), scoring targets (3 / 5 / 7 / 10), pause, restart, mute, and a voice alert at the end of each match. The interface is available in Arabic and English: press the 🌐 button in the header to switch, and your choice is saved (in `settings.json` next to the EXE, or in the browser's local storage). It includes a local two-player mode (P1 W/S, P2 arrows or two fingers, shared target) and a standalone windowed/fullscreen toggle (header ⛶ button, separated from the menus), persisted. The app uses a custom logo/icon instead of the Python icon. The Android version is an installable PWA at https://mohamedkk20005-ctrl.github.io/pong-game/ (open it in Chrome and choose Add to Home screen; it works offline and uses the device voice when no server is available). The voice alert is spoken in the selected language (Arabic or English).
 
 Download `Pong.exe` from the Releases page and run it — no Python required. The source is in this repository; build a new EXE with `build_exe.bat` (requires Python, pyinstaller, and pywebview). MIT License, created by Mohamed Khamis.
