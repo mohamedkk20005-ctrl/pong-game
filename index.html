@@ -859,7 +859,7 @@
       lang: settings.lang,
       ts: Date.now()
     };
-    const webMode = !window.pywebview && (location.protocol === 'https:' || location.hostname.includes('github.io'));
+    const webMode = !window.pywebview && (!!window.Capacitor || location.protocol === 'https:' || location.hostname.includes('github.io'));
     try {
       fetch('/result', {
         method: 'POST',
@@ -1465,7 +1465,7 @@
 })();
 </script>
 <script>
-  if ('serviceWorker' in navigator && !new URLSearchParams(location.search).has('app') && location.protocol.startsWith('http')){
+  if ('serviceWorker' in navigator && !window.Capacitor && !new URLSearchParams(location.search).has('app') && location.protocol.startsWith('http')){
     window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
   }
 </script>
