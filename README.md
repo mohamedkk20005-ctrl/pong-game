@@ -9,7 +9,8 @@
 ## روابط
 
 - المستودع: https://github.com/mohamedkk20005-ctrl/pong-game
-- الإصدار التنفيذي: https://github.com/mohamedkk20005-ctrl/pong-game/releases/tag/v1.2.1
+- الإصدار التنفيذي (ويندوز): https://github.com/mohamedkk20005-ctrl/pong-game/releases/tag/v1.2.1
+- APK أندرويد: https://github.com/mohamedkk20005-ctrl/pong-game/releases/tag/v1.2.2
 
 ## المميزات
 
@@ -75,6 +76,13 @@ https://mohamedkk20005-ctrl.github.io/pong-game/
 
 افتح الرابط من متصفح أندرويد ثم اختر «إضافة إلى الشاشة الرئيسية» (Add to Home screen). تعمل اللعبة دون اتصال بعد التحميل، وتدعم الوضع المحلي للاعبين واللغتين، ويُنطق التنبيه الصوتي بصوت الجهاز (Web Speech) عندما لا يوجد سيرفر. ملفات PWA: `manifest.json` و`sw.js` وأيقونات `logo-192.png` / `logo-512.png` / `maskable-512.png`.
 
+### تطبيق APK (نسخة أصلية)
+
+نزّل `Pong-1.2.2.apk` من إصدار **v1.2.2**:
+https://github.com/mohamedkk20005-ctrl/pong-game/releases/tag/v1.2.2
+
+افتح الملف على أندرويد واختر «التثبيت»، مع السماح بتثبيت التطبيقات من مصادر غير معروفة (Settings → Apps → Special access → Install unknown apps). التطبيق اسمه Pong (com.mohamedkhamis.pong) وشارقه مخصص، ويدعم اللاعبين المحليين واللغتين والتنبيه بصوت الجهاز عند غياب السيرفر. هذه نسخة debug موقّعة بمفتاح debug؛ للتحديث احذف النسخة القديمة أولاً (أو استخدم توقيعًا إنتاجيًا لاحقًا).
+
 ## الإعدادات
 
 - الصعوبة: سهل / متوسط / صعب — تتحكم بسرعة الكمبيوتر ومدى دقته وسرعة الكرة.
@@ -104,6 +112,7 @@ pyinstaller --noconfirm --onefile --windowed --name Pong --icon "app.ico" --add-
 | `build_exe.bat` | يبني `dist/Pong.exe` بـ PyInstaller |
 | `manifest.json` / `sw.js` | نسخة أندرويد PWA (التثبيت/العمل دون اتصال) |
 | `logo.png` / `app.ico` / `logo-192.png` / `logo-512.png` / `maskable-512.png` | شعار التطبيق وأيقونة EXE وأيقونات PWA |
+| `mobile/` | تطبيق أندرويد عبر Capacitor (`www` + `android`) و workflow بناء APK |
 | `dist/Pong.exe` | النسخة التنفيذية الجاهزة |
 | `docs/cover.png` | صورة الغلاف (1200×630) |
 | `tools/make_cover.py` | سكربت توليد صورة الغلاف |
@@ -121,6 +130,6 @@ MIT — راجع ملف `LICENSE`.
 
 ## English
 
-PONG is a classic arcade pong game for Windows 11, built with Python and PyWebView. It includes a start menu, difficulty levels (Easy / Medium / Hard), scoring targets (3 / 5 / 7 / 10), pause, restart, mute, and a voice alert at the end of each match. The interface is available in Arabic and English: press the 🌐 button in the header to switch, and your choice is saved (in `settings.json` next to the EXE, or in the browser's local storage). It includes a local two-player mode (P1 W/S, P2 arrows or two fingers, shared target) and a standalone windowed/fullscreen toggle (header ⛶ button, separated from the menus), persisted. The app uses a custom logo/icon instead of the Python icon. The Android version is an installable PWA at https://mohamedkk20005-ctrl.github.io/pong-game/ (open it in Chrome and choose Add to Home screen; it works offline and uses the device voice when no server is available). The voice alert is spoken in the selected language (Arabic or English).
+PONG is a classic arcade pong game for Windows 11, built with Python and PyWebView. It includes a start menu, difficulty levels (Easy / Medium / Hard), scoring targets (3 / 5 / 7 / 10), pause, restart, mute, and a voice alert at the end of each match. The interface is available in Arabic and English: press the 🌐 button in the header to switch, and your choice is saved (in `settings.json` next to the EXE, or in the browser's local storage). It includes a local two-player mode (P1 W/S, P2 arrows or two fingers, shared target) and a standalone windowed/fullscreen toggle (header ⛶ button, separated from the menus), persisted. The app uses a custom logo/icon instead of the Python icon. The Android version is an installable PWA at https://mohamedkk20005-ctrl.github.io/pong-game/ (open it in Chrome and choose Add to Home screen; it works offline and uses the device voice when no server is available). A debug Android APK is available in release v1.2.2 (https://github.com/mohamedkk20005-ctrl/pong-game/releases/tag/v1.2.2): download `Pong-1.2.2.apk`, allow installs from unknown sources, and open it; the app is Pong (com.mohamedkhamis.pong) with the custom logo, local 2-player, Arabic/English, and the device voice fallback. The voice alert is spoken in the selected language (Arabic or English).
 
 Download `Pong.exe` from the Releases page and run it — no Python required. The source is in this repository; build a new EXE with `build_exe.bat` (requires Python, pyinstaller, and pywebview). MIT License, created by Mohamed Khamis.
