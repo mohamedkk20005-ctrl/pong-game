@@ -35,7 +35,7 @@ jobs:
 
       - name: Build debug APK
         working-directory: mobile/android
-        run: ./gradlew assembleDebug
+        run: sh gradlew assembleDebug
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
